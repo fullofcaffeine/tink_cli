@@ -26,8 +26,8 @@ class NodePrompt extends IoPrompt {
 			});
 
 			function hidden(query, callback) {
-				var stdin = untyped process.openStdin();
-				process.stdin.on('data', function(buf:Buffer) {
+				var stdin = process.stdin;
+				stdin.on('data', function(buf:Buffer) {
 					var char = buf.toString();
 					switch (char) {
 						case '\n' | '\r' | '\u0004':
